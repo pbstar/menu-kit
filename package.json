@@ -32,6 +32,7 @@
     "右键菜单"
   ],
   "main": "./dist/extension.js",
+  "icon": "images/icon.png",
   "extensionKind": [
     "workspace"
   ],
