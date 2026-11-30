@@ -1,0 +1,98 @@
+{
+  "name": "pbstar-vscode",
+  "displayName": "Pbstar - 代码引用与格式化",
+  "description": "右键复制文件/目录/代码片段引用，使用 Prettier 一键格式化",
+  "version": "0.0.1",
+  "publisher": "pbstar",
+  "author": "pbstar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pbstar/pbstar-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pbstar/pbstar-vscode/issues"
+  },
+  "homepage": "https://github.com/pbstar/pbstar-vscode#readme",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "claude",
+    "reference",
+    "prettier",
+    "format",
+    "pbstar",
+    "引用",
+    "格式化",
+    "右键菜单"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "compile": "npm run typecheck && node esbuild.config.mjs",
+    "package": "npm run compile && vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "pbstar.copyResourceLink",
+        "title": "Pbstar：复制引用资源"
+      },
+      {
+        "command": "pbstar.copySelectionLink",
+        "title": "Pbstar：复制引用选中内容"
+      },
+      {
+        "command": "pbstar.prettierFormatDocument",
+        "title": "Pbstar：格式化代码"
+      },
+      {
+        "command": "pbstar.prettierFormatSelection",
+        "title": "Pbstar：格式化选中内容"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "pbstar.copyResourceLink",
+          "group": "1_pbstar@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "pbstar.copySelectionLink",
+          "when": "editorHasSelection && !terminalFocus",
+          "group": "1_pbstar@1"
+        },
+        {
+          "command": "pbstar.prettierFormatDocument",
+          "when": "!editorReadonly",
+          "group": "1_pbstar@2"
+        },
+        {
+          "command": "pbstar.prettierFormatSelection",
+          "when": "editorHasSelection && !editorReadonly",
+          "group": "1_pbstar@3"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "prettier": "3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
