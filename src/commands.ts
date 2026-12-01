@@ -1,6 +1,5 @@
 import * as vscode from "vscode";
 import { CMD } from "./constants";
-import { formatWithPrettier } from "./format";
 import { buildMention } from "./mention";
 
 /** 复制引用串 */
@@ -18,13 +17,6 @@ export function registerCommands(context: vscode.ExtensionContext): void {
       return editor
         ? copyLink(buildMention(editor.document.uri, editor.selection))
         : undefined;
-    }),
-    vscode.commands.registerCommand(CMD.formatDocument, () =>
-      formatWithPrettier(vscode.window.activeTextEditor)
-    ),
-    vscode.commands.registerCommand(CMD.formatSelection, () => {
-      const editor = vscode.window.activeTextEditor;
-      return formatWithPrettier(editor, editor?.selection);
     })
   );
 }

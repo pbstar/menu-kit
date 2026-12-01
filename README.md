@@ -2,7 +2,7 @@
 
 # Pbstar - 代码引用与格式化
 
-面向日常开发：右键快速复制文件、目录或代码片段的引用，并支持 Prettier 一键格式化。
+面向日常开发：右键快速复制文件、目录或代码片段的引用，并用内置 Prettier 格式化。
 
 ## 功能
 
@@ -12,27 +12,28 @@
 
 | 场景 | 菜单 | 剪贴板内容 |
 | --- | --- | --- |
-| 资源管理器 · 文件/目录 | Pbstar：复制引用资源 | 文件或目录的相对路径 |
-| 编辑器 · 选中代码 | Pbstar：复制引用选中内容 | 相对路径 + 行号范围 |
+| 资源管理器 · 文件/目录 | Pbstar：复制引用资源 | 带引用前缀的相对路径 |
+| 编辑器 · 选中代码 | Pbstar：复制引用选中内容 | 相对路径 + 行号锚点 |
 
-引用格式与 Claude Code 等 AI 编程工具兼容，粘贴到对话输入框即可使用。
+引用格式适配 Claude Code 等支持文件引用的 AI 编程工具，粘贴到对话输入框即可使用。
 
 ### 2. 格式化代码
 
-在编辑器中右键，使用插件内置的最新稳定版 Prettier 格式化：
+直接使用 VS Code 自带的「格式化文档 / 格式化选定内容」（右键菜单或快捷键），由插件内置的最新稳定版 Prettier 提供格式化能力：
 
-- **Pbstar：格式化代码**：格式化整个文档；
-- **Pbstar：格式化选中内容**：只格式化选区。
+- 读取项目内的 Prettier 配置与 `.editorconfig`；
+- 解析器按文件扩展名自动推断；
+- 覆盖 Prettier 支持的 Markdown、TypeScript、JSON、CSS、Vue 等语言。
 
-会读取项目内的 Prettier 配置文件与 `.editorconfig`，解析器按文件扩展名自动推断。
+如果同时安装了其他格式化扩展，可通过「使用…格式化文档」选择 Pbstar，或把 Pbstar 设为对应语言的默认格式化程序。
 
 ## 开发
 
 ```bash
 npm install
 npm run typecheck   # 类型检查
-npm run compile     # 构建 dist/extension.js
-npm run package     # 打包 .vsix
+npm run dev         # 构建 dist/extension.js
+npm run build       # 构建并打包 .vsix
 ```
 
 在 VS Code 中按 F5 启动扩展开发宿主即可调试。
@@ -44,6 +45,6 @@ src/
 ├── extension.ts   # 入口
 ├── commands.ts    # 命令注册
 ├── mention.ts     # 引用文本生成
-├── format.ts      # Prettier 格式化
+├── format.ts      # Prettier 格式化 Provider
 └── constants.ts   # 命令 ID
 ```

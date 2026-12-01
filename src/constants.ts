@@ -2,6 +2,4 @@
 export const CMD = {
   copyResourceLink: "pbstar.copyResourceLink",
   copySelectionLink: "pbstar.copySelectionLink",
-  formatDocument: "pbstar.prettierFormatDocument",
-  formatSelection: "pbstar.prettierFormatSelection",
 } as const;

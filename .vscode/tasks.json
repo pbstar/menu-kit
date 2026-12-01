@@ -2,11 +2,11 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "构建 dev 产物",
       "type": "npm",
-      "script": "compile",
-      "label": "npm: compile",
-      "group": "build",
-      "problemMatcher": []
+      "script": "dev",
+      "problemMatcher": ["$tsc"],
+      "group": { "kind": "build", "isDefault": true }
     }
   ]
 }
