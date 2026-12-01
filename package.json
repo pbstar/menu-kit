@@ -1,7 +1,7 @@
 {
   "name": "pbstar-vscode",
   "displayName": "Pbstar - 代码引用与格式化",
-  "description": "右键复制文件、目录或代码片段的引用，使用内置 Prettier 格式化",
+  "description": "右键复制引用、查看文件 Git 历史，使用内置 Prettier 格式化",
   "version": "0.0.1",
   "publisher": "pbstar",
   "author": "pbstar",
@@ -29,6 +29,8 @@
     "formatter",
     "markdown",
     "context",
+    "git",
+    "history",
     "pbstar",
     "引用",
     "格式化",
@@ -56,6 +58,10 @@
       {
         "command": "pbstar.copySelectionLink",
         "title": "Pbstar：复制引用选中内容"
+      },
+      {
+        "command": "pbstar.viewFileHistory",
+        "title": "Pbstar：查看 Git 历史"
       }
     ],
     "menus": {
@@ -63,6 +69,11 @@
         {
           "command": "pbstar.copyResourceLink",
           "group": "1_pbstar@1"
+        },
+        {
+          "command": "pbstar.viewFileHistory",
+          "when": "!explorerResourceIsFolder",
+          "group": "1_pbstar@2"
         }
       ],
       "editor/context": [
@@ -70,6 +81,11 @@
           "command": "pbstar.copySelectionLink",
           "when": "editorHasSelection && !terminalFocus",
           "group": "1_pbstar@1"
+        },
+        {
+          "command": "pbstar.viewFileHistory",
+          "when": "!terminalFocus",
+          "group": "1_pbstar@2"
         }
       ]
     }

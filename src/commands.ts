@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { CMD } from "./constants";
+import { viewFileHistory } from "./gitHistory";
 import { buildMention } from "./mention";
 
 /** 复制引用串 */
@@ -17,6 +18,9 @@ export function registerCommands(context: vscode.ExtensionContext): void {
       return editor
         ? copyLink(buildMention(editor.document.uri, editor.selection))
         : undefined;
-    })
+    }),
+    vscode.commands.registerCommand(CMD.viewFileHistory, (uri?: vscode.Uri) =>
+      viewFileHistory(uri)
+    )
   );
 }

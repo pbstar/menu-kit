@@ -2,4 +2,5 @@
 export const CMD = {
   copyResourceLink: "pbstar.copyResourceLink",
   copySelectionLink: "pbstar.copySelectionLink",
+  viewFileHistory: "pbstar.viewFileHistory",
 } as const;
