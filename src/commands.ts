@@ -10,9 +10,13 @@ async function copyLink(mention: string): Promise<void> {
 
 export function registerCommands(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
-    vscode.commands.registerCommand(CMD.copyResourceLink, (uri?: vscode.Uri) =>
-      uri ? copyLink(buildMention(uri)) : undefined
-    ),
+    vscode.commands.registerCommand(CMD.copyResourceLink, (uri?: vscode.Uri) => {
+      const target =
+        uri instanceof vscode.Uri
+          ? uri
+          : vscode.window.activeTextEditor?.document.uri;
+      return target ? copyLink(buildMention(target)) : undefined;
+    }),
     vscode.commands.registerCommand(CMD.copySelectionLink, () => {
       const editor = vscode.window.activeTextEditor;
       return editor
