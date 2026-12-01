@@ -1,5 +1,15 @@
 import * as prettier from "prettier";
+import type { Plugin } from "prettier";
 import * as vscode from "vscode";
+
+let compactTablesPlugin: Promise<Plugin> | undefined;
+
+/** 只在 Markdown/MDX 格式化时加载表格紧凑排版插件。 */
+function getCompactTablesPlugin(): Promise<Plugin> {
+  return (compactTablesPlugin ??= import(
+    "prettier-plugin-markdown-compact-tables"
+  ).then((module) => module.default));
+}
 
 /**
  * 读取项目 Prettier 配置，用插件内置的 Prettier 格式化整个文档或选区，返回 VS Code 需要的编辑。
@@ -16,7 +26,7 @@ async function provideEdits(
     const config = await prettier.resolveConfig(filepath, {
       editorconfig: true,
     });
-    const formatted = await prettier.format(text, {
+    const options: prettier.Options = {
       ...config,
       filepath,
       ...(range &&
@@ -24,7 +34,14 @@ async function provideEdits(
           rangeStart: document.offsetAt(range.start),
           rangeEnd: document.offsetAt(range.end),
         }),
-    });
+    };
+    if (document.languageId === "markdown" || document.languageId === "mdx") {
+      options.plugins = [
+        ...(config?.plugins ?? []),
+        await getCompactTablesPlugin(),
+      ];
+    }
+    const formatted = await prettier.format(text, options);
     if (formatted === text) return [];
 
     const fullRange = new vscode.Range(

@@ -3,7 +3,7 @@ import { registerCommands } from "./commands";
 import { registerFormatter } from "./format";
 
 export async function activate(
-  context: vscode.ExtensionContext
+  context: vscode.ExtensionContext,
 ): Promise<void> {
   registerCommands(context);
   await registerFormatter(context);
