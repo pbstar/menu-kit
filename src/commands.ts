@@ -3,10 +3,9 @@ import { CMD } from "./constants";
 import { formatWithPrettier } from "./format";
 import { buildMention } from "./mention";
 
-/** 复制引用串，用状态栏提示避免连续复制时弹窗打断 */
+/** 复制引用串 */
 async function copyLink(mention: string): Promise<void> {
   await vscode.env.clipboard.writeText(mention);
-  vscode.window.setStatusBarMessage(`已复制 ${mention.trim()}`, 3000);
 }
 
 export function registerCommands(context: vscode.ExtensionContext): void {
