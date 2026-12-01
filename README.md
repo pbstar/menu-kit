@@ -1,6 +1,6 @@
 <p align="center"><img src="images/icon.png" width="96" alt="Pbstar"></p>
 
-# Pbstar - 代码引用与格式化
+# Pbstar - 开发效率套件
 
 面向日常开发：右键快速复制文件、目录或代码片段的引用，查看文件 Git 历史，并用内置 Prettier 格式化。
 
@@ -12,9 +12,9 @@
 
 | 场景 | 菜单 | 剪贴板内容 |
 | --- | --- | --- |
-| 资源管理器 · 文件/目录 | Pbstar：复制引用资源 | 带引用前缀的相对路径 |
-| 编辑器 · 当前文件 | Pbstar：复制引用资源 | 带引用前缀的相对路径 |
-| 编辑器 · 选中代码 | Pbstar：复制引用选中内容 | 相对路径 + 行号锚点 |
+| 资源管理器 · 文件/目录 | Pbstar：复制资源引用 | 带引用前缀的相对路径 |
+| 编辑器 · 当前文件 | Pbstar：复制资源引用 | 带引用前缀的相对路径 |
+| 编辑器 · 选中代码 | Pbstar：复制选中内容引用 | 相对路径 + 行号锚点 |
 
 引用格式适配 Claude Code 等支持文件引用的 AI 编程工具，粘贴到对话输入框即可使用。
 
@@ -29,9 +29,9 @@
 
 如果同时安装了其他格式化扩展，可通过「使用…格式化文档」选择 Pbstar，或把 Pbstar 设为对应语言的默认格式化程序。
 
-### 3. 查看 Git 历史
+### 3. 查看文件 Git 历史
 
-在资源管理器右键文件，或在编辑器中右键，选择「Pbstar：查看 Git 历史」，可查看该文件的提交记录（历史列表支持重命名追踪）。选中一次提交后，会打开父提交与该提交的左右对比视图，直接查看对该文件的改动。
+在资源管理器右键文件，或在编辑器中右键，选择「Pbstar：查看文件 Git 历史」，可查看该文件的提交记录（历史列表支持重命名追踪）。选中一次提交后，会打开父提交与该提交的左右对比视图，直接查看对该文件的改动。
 
 ## 开发
 
@@ -55,3 +55,14 @@ src/
 ├── format.ts      # Prettier 格式化 Provider
 └── constants.ts   # 命令 ID
 ```
+
+## 致谢
+
+感谢以下项目与社区：
+
+- [Prettier](https://prettier.io/)：提供格式化引擎；
+- [prettier-plugin-markdown-compact-tables](https://github.com/cudoment/prettier-plugin-markdown-compact-tables)：提供 Markdown 紧凑表格排版；
+- [git-liner](https://github.com/crazykun/git-liner)：文件 Git 历史功能的参考；
+- [VS Code](https://code.visualstudio.com/) 与扩展社区。
+
+以及所有使用、反馈和建议的朋友。
