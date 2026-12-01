@@ -78,14 +78,19 @@
       ],
       "editor/context": [
         {
+          "command": "pbstar.copyResourceLink",
+          "when": "!terminalFocus",
+          "group": "1_pbstar@1"
+        },
+        {
           "command": "pbstar.copySelectionLink",
           "when": "editorHasSelection && !terminalFocus",
-          "group": "1_pbstar@1"
+          "group": "1_pbstar@2"
         },
         {
           "command": "pbstar.viewFileHistory",
           "when": "!terminalFocus",
-          "group": "1_pbstar@2"
+          "group": "1_pbstar@3"
         }
       ]
     }
