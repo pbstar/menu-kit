@@ -1,7 +1,7 @@
 {
   "name": "pbstar-vscode",
   "displayName": "Pbstar - 代码引用与格式化",
-  "description": "右键复制文件/目录/代码片段引用，使用 Prettier 一键格式化",
+  "description": "右键复制文件、目录或代码片段的引用，使用内置 Prettier 格式化",
   "version": "0.0.1",
   "publisher": "pbstar",
   "author": "pbstar",
@@ -26,6 +26,9 @@
     "reference",
     "prettier",
     "format",
+    "formatter",
+    "markdown",
+    "context",
     "pbstar",
     "引用",
     "格式化",
@@ -33,13 +36,16 @@
   ],
   "main": "./dist/extension.js",
   "icon": "images/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "extensionKind": [
     "workspace"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "compile": "npm run typecheck && node esbuild.config.mjs",
-    "package": "npm run compile && vsce package"
+    "dev": "npm run typecheck && node esbuild.config.mjs",
+    "build": "npm run typecheck && node esbuild.config.mjs && vsce package"
   },
   "contributes": {
     "commands": [
@@ -50,14 +56,6 @@
       {
         "command": "pbstar.copySelectionLink",
         "title": "Pbstar：复制引用选中内容"
-      },
-      {
-        "command": "pbstar.prettierFormatDocument",
-        "title": "Pbstar：格式化代码"
-      },
-      {
-        "command": "pbstar.prettierFormatSelection",
-        "title": "Pbstar：格式化选中内容"
       }
     ],
     "menus": {
@@ -72,16 +70,6 @@
           "command": "pbstar.copySelectionLink",
           "when": "editorHasSelection && !terminalFocus",
           "group": "1_pbstar@1"
-        },
-        {
-          "command": "pbstar.prettierFormatDocument",
-          "when": "!editorReadonly",
-          "group": "1_pbstar@2"
-        },
-        {
-          "command": "pbstar.prettierFormatSelection",
-          "when": "editorHasSelection && !editorReadonly",
-          "group": "1_pbstar@3"
         }
       ]
     }
