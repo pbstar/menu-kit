@@ -9,6 +9,6 @@ await esbuild.build({
   platform: "node",
   format: "cjs",
   target: "node20",
-  external: ["vscode", "prettier"],
+  external: ["vscode", "prettier", "prettier-plugin-markdown-compact-tables"],
   minify: true,
 });
