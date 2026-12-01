@@ -1,6 +1,6 @@
 {
   "name": "pbstar-vscode",
-  "displayName": "Pbstar - 代码引用与格式化",
+  "displayName": "Pbstar - 开发效率套件",
   "description": "右键复制引用、查看文件 Git 历史，使用内置 Prettier 格式化",
   "version": "0.0.1",
   "publisher": "pbstar",
@@ -53,15 +53,15 @@
     "commands": [
       {
         "command": "pbstar.copyResourceLink",
-        "title": "Pbstar：复制引用资源"
+        "title": "Pbstar：复制资源引用"
       },
       {
         "command": "pbstar.copySelectionLink",
-        "title": "Pbstar：复制引用选中内容"
+        "title": "Pbstar：复制选中内容引用"
       },
       {
         "command": "pbstar.viewFileHistory",
-        "title": "Pbstar：查看 Git 历史"
+        "title": "Pbstar：查看文件 Git 历史"
       }
     ],
     "menus": {
