@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { CMD } from "./constants";
 import { viewFileHistory } from "./gitHistory";
+import { addToGitignore } from "./gitignore";
 import { buildMention } from "./mention";
 
 /** 复制引用串 */
@@ -25,6 +26,10 @@ export function registerCommands(context: vscode.ExtensionContext): void {
     }),
     vscode.commands.registerCommand(CMD.viewFileHistory, (uri?: vscode.Uri) =>
       viewFileHistory(uri)
+    ),
+    vscode.commands.registerCommand(
+      CMD.addToGitignore,
+      (uri?: vscode.Uri, uris?: vscode.Uri[]) => addToGitignore(uri, uris)
     )
   );
 }

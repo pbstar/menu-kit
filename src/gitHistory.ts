@@ -1,9 +1,7 @@
-import { execFile } from "node:child_process";
 import * as path from "node:path";
-import { promisify } from "node:util";
 import * as vscode from "vscode";
+import { getRepoRoot, git } from "./git";
 
-const exec = promisify(execFile);
 const SEP = "\0";
 const SCHEME = "pbstar-git";
 const contents = new Map<string, string>();
@@ -22,15 +20,6 @@ export function registerGitHistory(context: vscode.ExtensionContext): void {
       provideTextDocumentContent: (uri) => contents.get(uri.toString()) ?? "",
     })
   );
-}
-
-/** 执行 git 并返回 stdout，路径参数不经过 shell。 */
-async function git(args: string[], cwd: string): Promise<string> {
-  const { stdout } = await exec("git", args, {
-    cwd,
-    maxBuffer: 10 * 1024 * 1024,
-  });
-  return stdout;
 }
 
 function parseCommits(output: string): Commit[] {
@@ -65,9 +54,7 @@ export async function viewFileHistory(uri?: vscode.Uri): Promise<void> {
   const fileName = path.basename(filePath);
 
   try {
-    const root = (
-      await git(["rev-parse", "--show-toplevel"], path.dirname(filePath))
-    ).trim();
+    const root = await getRepoRoot(path.dirname(filePath));
     const relative = path.relative(root, filePath).split(path.sep).join("/");
 
     const output = await vscode.window.withProgress(

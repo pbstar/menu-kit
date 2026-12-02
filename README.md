@@ -2,7 +2,7 @@
 
 # Pbstar - 开发效率套件
 
-面向日常开发：右键快速复制文件、目录或代码片段的引用，查看文件 Git 历史，并用内置 Prettier 格式化。
+面向日常开发：右键快速复制文件、目录或代码片段的引用，查看文件 Git 历史，把文件或目录加入 `.gitignore`，并用内置 Prettier 格式化。
 
 ## 功能
 
@@ -33,6 +33,14 @@
 
 在资源管理器右键文件，或在编辑器中右键，选择「Pbstar：查看文件 Git 历史」，可查看该文件的提交记录（历史列表支持重命名追踪）。选中一次提交后，会打开父提交与该提交的左右对比视图，直接查看对该文件的改动。
 
+### 4. 加入 .gitignore
+
+在资源管理器右键文件或目录（支持多选），选择「Pbstar：加入 .gitignore」，会在所在 Git 仓库根目录的 `.gitignore` 末尾追加对应路径：
+
+- 文件追加相对路径，目录追加带尾斜杠的路径（如 `logs/`），忽略其下全部内容；
+- 已存在的相同条目不会重复写入；
+- 写入后提示结果，可直接跳转打开 `.gitignore`。
+
 ## 开发
 
 ```bash
@@ -51,7 +59,9 @@ src/
 ├── extension.ts   # 入口
 ├── commands.ts    # 命令注册
 ├── mention.ts     # 引用文本生成
+├── git.ts         # Git 命令封装
 ├── gitHistory.ts  # 文件 Git 历史
+├── gitignore.ts   # 加入 .gitignore
 ├── format.ts      # Prettier 格式化 Provider
 └── constants.ts   # 命令 ID
 ```

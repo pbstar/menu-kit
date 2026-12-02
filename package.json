@@ -1,7 +1,7 @@
 {
   "name": "pbstar-vscode",
   "displayName": "Pbstar - 开发效率套件",
-  "description": "右键复制引用、查看文件 Git 历史，使用内置 Prettier 格式化",
+  "description": "右键复制引用、查看文件 Git 历史、加入 .gitignore，使用内置 Prettier 格式化",
   "version": "0.0.1",
   "publisher": "pbstar",
   "author": "pbstar",
@@ -31,6 +31,7 @@
     "context",
     "git",
     "history",
+    "gitignore",
     "pbstar",
     "引用",
     "格式化",
@@ -62,6 +63,10 @@
       {
         "command": "pbstar.viewFileHistory",
         "title": "Pbstar：查看文件 Git 历史"
+      },
+      {
+        "command": "pbstar.addToGitignore",
+        "title": "Pbstar：加入 .gitignore"
       }
     ],
     "menus": {
@@ -74,6 +79,11 @@
           "command": "pbstar.viewFileHistory",
           "when": "!explorerResourceIsFolder",
           "group": "1_pbstar@2"
+        },
+        {
+          "command": "pbstar.addToGitignore",
+          "when": "resourceScheme == file",
+          "group": "1_pbstar@3"
         }
       ],
       "editor/context": [
