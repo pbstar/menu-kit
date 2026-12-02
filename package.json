@@ -1,7 +1,7 @@
 {
   "name": "pbstar-vscode",
   "displayName": "Pbstar - 开发效率套件",
-  "description": "右键复制引用、查看文件 Git 历史、加入 .gitignore，使用内置 Prettier 格式化",
+  "description": "面向日常开发的轻量效率套件，把高频琐碎操作收进右键菜单与编辑流程",
   "version": "0.0.1",
   "publisher": "pbstar",
   "author": "pbstar",
