@@ -1,6 +1,7 @@
 import * as prettier from "prettier";
 import type { Plugin } from "prettier";
 import * as vscode from "vscode";
+import { CONFIG_SECTION, FEATURE, isFeatureEnabled } from "./config";
 
 let compactTablesPlugin: Promise<Plugin> | undefined;
 
@@ -89,11 +90,32 @@ export async function registerFormatter(
   const selector = languages.map((language) => ({ language }));
   const provider = new PrettierEditProvider();
 
+  const register = (): vscode.Disposable =>
+    vscode.Disposable.from(
+      vscode.languages.registerDocumentFormattingEditProvider(
+        selector,
+        provider
+      ),
+      vscode.languages.registerDocumentRangeFormattingEditProvider(
+        selector,
+        provider
+      )
+    );
+
+  // 开关关闭时注销提供器，让位给其他格式化程序；重新打开时再注册。
+  let registration: vscode.Disposable | undefined;
+  const sync = (): void => {
+    registration?.dispose();
+    registration = isFeatureEnabled(FEATURE.format) ? register() : undefined;
+  };
+
+  sync();
   context.subscriptions.push(
-    vscode.languages.registerDocumentFormattingEditProvider(selector, provider),
-    vscode.languages.registerDocumentRangeFormattingEditProvider(
-      selector,
-      provider
-    )
+    new vscode.Disposable(() => registration?.dispose()),
+    vscode.workspace.onDidChangeConfiguration((event) => {
+      if (event.affectsConfiguration(`${CONFIG_SECTION}.${FEATURE.format}`)) {
+        sync();
+      }
+    })
   );
 }
