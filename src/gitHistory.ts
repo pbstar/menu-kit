@@ -4,6 +4,7 @@ import { getRepoRoot, git } from "./git";
 
 const SEP = "\0";
 const SCHEME = "pbstar-git";
+const SUBJECT_MAX = 40;
 const contents = new Map<string, string>();
 
 interface Commit {
@@ -30,6 +31,11 @@ function parseCommits(output: string): Commit[] {
       const [hash, date, author, subject] = line.split(SEP);
       return { hash, date, author, subject };
     });
+}
+
+/** 截断过长的提交信息，避免 QuickPick 截行时把日期和作者一起挤掉。 */
+function truncate(text: string): string {
+  return text.length > SUBJECT_MAX ? `${text.slice(0, SUBJECT_MAX)}…` : text;
 }
 
 /** 取某个引用下的文件内容；文件在该引用不存在时返回空串。 */
@@ -85,7 +91,7 @@ export async function viewFileHistory(uri?: vscode.Uri): Promise<void> {
 
     const picked = await vscode.window.showQuickPick(
       commits.map((commit) => ({
-        label: commit.subject || commit.hash,
+        label: truncate(commit.subject || commit.hash),
         description: `${commit.date} · ${commit.author}`,
         commit,
       })),
