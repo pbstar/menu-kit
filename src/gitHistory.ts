@@ -3,7 +3,7 @@ import * as vscode from "vscode";
 import { getRepoRoot, git } from "./git";
 
 const SEP = "\0";
-const SCHEME = "pbstar-git";
+const SCHEME = "menu-kit-git";
 /** QuickPick 不暴露实际宽度，按经验上限做单行（label + description）预算。 */
 const LINE_MAX_WIDTH = 86;
 const contents = new Map<string, string>();

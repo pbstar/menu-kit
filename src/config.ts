@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 
 /** 配置分区；与 package.json 中 contributes.configuration 的键前缀保持一致。 */
-export const CONFIG_SECTION = "pbstar";
+export const CONFIG_SECTION = "menu-kit";
 
 /** 功能开关对应的配置键（不含分区前缀）。 */
 export const FEATURE = {

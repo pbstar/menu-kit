@@ -1,19 +1,19 @@
 {
-  "name": "pbstar-vscode",
-  "displayName": "Pbstar - 开发效率套件",
-  "description": "面向日常开发的轻量效率套件，把高频琐碎操作收进右键菜单与编辑流程",
+  "name": "menu-kit",
+  "displayName": "MenuKit - 开发效率套件",
+  "description": "把复制引用、格式化、Git 历史、加入 .gitignore 等高频操作收进右键菜单的轻量开发效率套件",
   "version": "0.0.1",
   "publisher": "pbstar",
   "author": "pbstar",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pbstar/pbstar-vscode.git"
+    "url": "https://github.com/pbstar/menu-kit.git"
   },
   "bugs": {
-    "url": "https://github.com/pbstar/pbstar-vscode/issues"
+    "url": "https://github.com/pbstar/menu-kit/issues"
   },
-  "homepage": "https://github.com/pbstar/pbstar-vscode#readme",
+  "homepage": "https://github.com/pbstar/menu-kit#readme",
   "engines": {
     "vscode": "^1.96.0"
   },
@@ -22,6 +22,7 @@
     "Formatters"
   ],
   "keywords": [
+    "menu-kit",
     "claude",
     "reference",
     "prettier",
@@ -29,10 +30,12 @@
     "formatter",
     "markdown",
     "context",
+    "context-menu",
     "git",
     "history",
     "gitignore",
-    "pbstar",
+    "toolkit",
+    "productivity",
     "引用",
     "格式化",
     "右键菜单"
@@ -52,27 +55,27 @@
   },
   "contributes": {
     "configuration": {
-      "title": "Pbstar",
+      "title": "MenuKit",
       "properties": {
-        "pbstar.features.mention": {
+        "menu-kit.features.mention": {
           "type": "boolean",
           "default": true,
           "description": "复制引用：在资源管理器或编辑器中右键复制文件、目录、选区的 @ 引用。",
           "order": 1
         },
-        "pbstar.features.format": {
+        "menu-kit.features.format": {
           "type": "boolean",
           "default": true,
           "description": "格式化代码：通过 VS Code 官方格式化入口提供内置 Prettier 能力。",
           "order": 2
         },
-        "pbstar.features.gitHistory": {
+        "menu-kit.features.gitHistory": {
           "type": "boolean",
           "default": true,
           "description": "查看文件 Git 历史：在资源管理器或编辑器中右键查看文件的提交记录与对比视图。",
           "order": 3
         },
-        "pbstar.features.gitignore": {
+        "menu-kit.features.gitignore": {
           "type": "boolean",
           "default": true,
           "description": "加入 .gitignore：在资源管理器右键把文件或目录追加到仓库根目录的 .gitignore。",
@@ -82,73 +85,73 @@
     },
     "commands": [
       {
-        "command": "pbstar.copyResourceLink",
-        "title": "Pbstar：复制资源引用"
+        "command": "menu-kit.copyResourceLink",
+        "title": "MenuKit：复制资源引用"
       },
       {
-        "command": "pbstar.copySelectionLink",
-        "title": "Pbstar：复制选中内容引用"
+        "command": "menu-kit.copySelectionLink",
+        "title": "MenuKit：复制选中内容引用"
       },
       {
-        "command": "pbstar.viewFileHistory",
-        "title": "Pbstar：查看文件 Git 历史"
+        "command": "menu-kit.viewFileHistory",
+        "title": "MenuKit：查看文件 Git 历史"
       },
       {
-        "command": "pbstar.addToGitignore",
-        "title": "Pbstar：加入 .gitignore"
+        "command": "menu-kit.addToGitignore",
+        "title": "MenuKit：加入 .gitignore"
       }
     ],
     "menus": {
       "explorer/context": [
         {
-          "command": "pbstar.copyResourceLink",
-          "when": "config.pbstar.features.mention",
-          "group": "1_pbstar@1"
+          "command": "menu-kit.copyResourceLink",
+          "when": "config.menu-kit.features.mention",
+          "group": "1_menu-kit@1"
         },
         {
-          "command": "pbstar.viewFileHistory",
-          "when": "config.pbstar.features.gitHistory && !explorerResourceIsFolder",
-          "group": "1_pbstar@2"
+          "command": "menu-kit.viewFileHistory",
+          "when": "config.menu-kit.features.gitHistory && !explorerResourceIsFolder",
+          "group": "1_menu-kit@2"
         },
         {
-          "command": "pbstar.addToGitignore",
-          "when": "config.pbstar.features.gitignore && resourceScheme == file",
-          "group": "1_pbstar@3"
+          "command": "menu-kit.addToGitignore",
+          "when": "config.menu-kit.features.gitignore && resourceScheme == file",
+          "group": "1_menu-kit@3"
         }
       ],
       "editor/context": [
         {
-          "command": "pbstar.copyResourceLink",
-          "when": "config.pbstar.features.mention && !terminalFocus",
-          "group": "1_pbstar@1"
+          "command": "menu-kit.copyResourceLink",
+          "when": "config.menu-kit.features.mention && !terminalFocus",
+          "group": "1_menu-kit@1"
         },
         {
-          "command": "pbstar.copySelectionLink",
-          "when": "config.pbstar.features.mention && editorHasSelection && !terminalFocus",
-          "group": "1_pbstar@2"
+          "command": "menu-kit.copySelectionLink",
+          "when": "config.menu-kit.features.mention && editorHasSelection && !terminalFocus",
+          "group": "1_menu-kit@2"
         },
         {
-          "command": "pbstar.viewFileHistory",
-          "when": "config.pbstar.features.gitHistory && !terminalFocus",
-          "group": "1_pbstar@3"
+          "command": "menu-kit.viewFileHistory",
+          "when": "config.menu-kit.features.gitHistory && !terminalFocus",
+          "group": "1_menu-kit@3"
         }
       ],
       "commandPalette": [
         {
-          "command": "pbstar.copyResourceLink",
-          "when": "config.pbstar.features.mention"
+          "command": "menu-kit.copyResourceLink",
+          "when": "config.menu-kit.features.mention"
         },
         {
-          "command": "pbstar.copySelectionLink",
-          "when": "config.pbstar.features.mention"
+          "command": "menu-kit.copySelectionLink",
+          "when": "config.menu-kit.features.mention"
         },
         {
-          "command": "pbstar.viewFileHistory",
-          "when": "config.pbstar.features.gitHistory"
+          "command": "menu-kit.viewFileHistory",
+          "when": "config.menu-kit.features.gitHistory"
         },
         {
-          "command": "pbstar.addToGitignore",
-          "when": "config.pbstar.features.gitignore"
+          "command": "menu-kit.addToGitignore",
+          "when": "config.menu-kit.features.gitignore"
         }
       ]
     }
