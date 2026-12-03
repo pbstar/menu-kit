@@ -47,10 +47,10 @@
 
 | 设置项 | 控制功能 | 关闭后的表现 |
 | --- | --- | --- |
-| `pbstar.features.mention` | 复制引用 | 隐藏相关右键菜单与命令面板项，命令不再响应 |
+| `pbstar.features.mention` | 复制引用 | 隐藏相关右键菜单与命令面板项 |
 | `pbstar.features.format` | 格式化代码 | 注销 Prettier 格式化提供器，「格式化文档」改用其他格式化程序 |
-| `pbstar.features.gitHistory` | 查看文件 Git 历史 | 隐藏相关右键菜单与命令面板项，命令不再响应 |
-| `pbstar.features.gitignore` | 加入 .gitignore | 隐藏相关右键菜单与命令面板项，命令不再响应 |
+| `pbstar.features.gitHistory` | 查看文件 Git 历史 | 隐藏相关右键菜单与命令面板项 |
+| `pbstar.features.gitignore` | 加入 .gitignore | 隐藏相关右键菜单与命令面板项 |
 
 ## 开发
 
