@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { FEATURE, whenEnabled } from "./config";
 import { CMD } from "./constants";
 import { viewFileHistory } from "./gitHistory";
 import { addToGitignore } from "./gitignore";
@@ -11,25 +12,36 @@ async function copyLink(mention: string): Promise<void> {
 
 export function registerCommands(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
-    vscode.commands.registerCommand(CMD.copyResourceLink, (uri?: vscode.Uri) => {
-      const target =
-        uri instanceof vscode.Uri
-          ? uri
-          : vscode.window.activeTextEditor?.document.uri;
-      return target ? copyLink(buildMention(target)) : undefined;
-    }),
-    vscode.commands.registerCommand(CMD.copySelectionLink, () => {
-      const editor = vscode.window.activeTextEditor;
-      return editor
-        ? copyLink(buildMention(editor.document.uri, editor.selection))
-        : undefined;
-    }),
-    vscode.commands.registerCommand(CMD.viewFileHistory, (uri?: vscode.Uri) =>
-      viewFileHistory(uri)
+    vscode.commands.registerCommand(
+      CMD.copyResourceLink,
+      whenEnabled(FEATURE.mention, (uri?: vscode.Uri) => {
+        const target =
+          uri instanceof vscode.Uri
+            ? uri
+            : vscode.window.activeTextEditor?.document.uri;
+        return target ? copyLink(buildMention(target)) : undefined;
+      })
+    ),
+    vscode.commands.registerCommand(
+      CMD.copySelectionLink,
+      whenEnabled(FEATURE.mention, () => {
+        const editor = vscode.window.activeTextEditor;
+        return editor
+          ? copyLink(buildMention(editor.document.uri, editor.selection))
+          : undefined;
+      })
+    ),
+    vscode.commands.registerCommand(
+      CMD.viewFileHistory,
+      whenEnabled(FEATURE.gitHistory, (uri?: vscode.Uri) =>
+        viewFileHistory(uri)
+      )
     ),
     vscode.commands.registerCommand(
       CMD.addToGitignore,
-      (uri?: vscode.Uri, uris?: vscode.Uri[]) => addToGitignore(uri, uris)
+      whenEnabled(FEATURE.gitignore, (uri?: vscode.Uri, uris?: vscode.Uri[]) =>
+        addToGitignore(uri, uris)
+      )
     )
   );
 }

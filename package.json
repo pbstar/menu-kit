@@ -51,6 +51,35 @@
     "build": "npm run typecheck && node esbuild.config.mjs && vsce package"
   },
   "contributes": {
+    "configuration": {
+      "title": "Pbstar",
+      "properties": {
+        "pbstar.features.mention": {
+          "type": "boolean",
+          "default": true,
+          "description": "复制引用：在资源管理器或编辑器中右键复制文件、目录、选区的 @ 引用。",
+          "order": 1
+        },
+        "pbstar.features.format": {
+          "type": "boolean",
+          "default": true,
+          "description": "格式化代码：通过 VS Code 官方格式化入口提供内置 Prettier 能力。",
+          "order": 2
+        },
+        "pbstar.features.gitHistory": {
+          "type": "boolean",
+          "default": true,
+          "description": "查看文件 Git 历史：在资源管理器或编辑器中右键查看文件的提交记录与对比视图。",
+          "order": 3
+        },
+        "pbstar.features.gitignore": {
+          "type": "boolean",
+          "default": true,
+          "description": "加入 .gitignore：在资源管理器右键把文件或目录追加到仓库根目录的 .gitignore。",
+          "order": 4
+        }
+      }
+    },
     "commands": [
       {
         "command": "pbstar.copyResourceLink",
@@ -73,34 +102,53 @@
       "explorer/context": [
         {
           "command": "pbstar.copyResourceLink",
+          "when": "config.pbstar.features.mention",
           "group": "1_pbstar@1"
         },
         {
           "command": "pbstar.viewFileHistory",
-          "when": "!explorerResourceIsFolder",
+          "when": "config.pbstar.features.gitHistory && !explorerResourceIsFolder",
           "group": "1_pbstar@2"
         },
         {
           "command": "pbstar.addToGitignore",
-          "when": "resourceScheme == file",
+          "when": "config.pbstar.features.gitignore && resourceScheme == file",
           "group": "1_pbstar@3"
         }
       ],
       "editor/context": [
         {
           "command": "pbstar.copyResourceLink",
-          "when": "!terminalFocus",
+          "when": "config.pbstar.features.mention && !terminalFocus",
           "group": "1_pbstar@1"
         },
         {
           "command": "pbstar.copySelectionLink",
-          "when": "editorHasSelection && !terminalFocus",
+          "when": "config.pbstar.features.mention && editorHasSelection && !terminalFocus",
           "group": "1_pbstar@2"
         },
         {
           "command": "pbstar.viewFileHistory",
-          "when": "!terminalFocus",
+          "when": "config.pbstar.features.gitHistory && !terminalFocus",
           "group": "1_pbstar@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pbstar.copyResourceLink",
+          "when": "config.pbstar.features.mention"
+        },
+        {
+          "command": "pbstar.copySelectionLink",
+          "when": "config.pbstar.features.mention"
+        },
+        {
+          "command": "pbstar.viewFileHistory",
+          "when": "config.pbstar.features.gitHistory"
+        },
+        {
+          "command": "pbstar.addToGitignore",
+          "when": "config.pbstar.features.gitignore"
         }
       ]
     }
