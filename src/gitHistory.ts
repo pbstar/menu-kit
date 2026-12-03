@@ -86,7 +86,7 @@ export async function viewFileHistory(uri?: vscode.Uri): Promise<void> {
     const picked = await vscode.window.showQuickPick(
       commits.map((commit) => ({
         label: commit.subject || commit.hash,
-        description: `${commit.hash} · ${commit.date} · ${commit.author}`,
+        description: `${commit.date} · ${commit.author}`,
         commit,
       })),
       {
