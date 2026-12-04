@@ -1,6 +1,16 @@
-.vscode/**
-src/**
-esbuild.config.mjs
-tsconfig.json
+# 开发文件与源码不打进 VSIX
+.git/
+.vscode/
+.vscodeignore
 .gitignore
+.DS_Store
+**/.DS_Store
+src/**
+**/*.ts
+**/*.map
+package-lock.json
+tsconfig.json
+esbuild.config.mjs
 *.vsix
+
+# 例外：不忽略 node_modules —— prettier 为运行时外部依赖，需随插件打包
