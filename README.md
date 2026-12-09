@@ -1,5 +1,3 @@
-<p align="center"><img src="images/icon.png" width="96" alt="MenuKit"></p>
-
 # MenuKit - 开发效率套件
 
 MenuKit（菜单工具箱）是一个面向日常开发的轻量效率套件：把高频、琐碎的操作收进 VS Code 的右键菜单与编辑流程，随取随用，让开发更专注、更顺手。能力持续扩展中。
