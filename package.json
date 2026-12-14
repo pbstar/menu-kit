@@ -1,7 +1,7 @@
 {
   "name": "menu-kit",
   "displayName": "MenuKit - 开发效率套件",
-  "description": "把复制引用、格式化、Git 历史、加入 .gitignore 等高频操作收进右键菜单的轻量开发效率套件",
+  "description": "把复制引用、格式化代码和查看文件 Git 历史收进右键菜单的轻量开发效率套件",
   "version": "0.1.1",
   "publisher": "pbstar",
   "author": "pbstar",
@@ -33,7 +33,6 @@
     "context-menu",
     "git",
     "history",
-    "gitignore",
     "toolkit",
     "productivity",
     "引用",
@@ -74,12 +73,6 @@
           "default": true,
           "description": "查看文件 Git 历史：在资源管理器或编辑器中右键查看文件的提交记录与对比视图。",
           "order": 3
-        },
-        "menu-kit.features.gitignore": {
-          "type": "boolean",
-          "default": true,
-          "description": "加入 .gitignore：在资源管理器右键把文件或目录追加到仓库根目录的 .gitignore。",
-          "order": 4
         }
       }
     },
@@ -95,10 +88,6 @@
       {
         "command": "menu-kit.viewFileHistory",
         "title": "MenuKit：查看文件 Git 历史"
-      },
-      {
-        "command": "menu-kit.addToGitignore",
-        "title": "MenuKit：加入 .gitignore"
       }
     ],
     "menus": {
@@ -112,11 +101,6 @@
           "command": "menu-kit.viewFileHistory",
           "when": "config.menu-kit.features.gitHistory && !explorerResourceIsFolder",
           "group": "1_menu-kit@2"
-        },
-        {
-          "command": "menu-kit.addToGitignore",
-          "when": "config.menu-kit.features.gitignore && resourceScheme == file",
-          "group": "1_menu-kit@3"
         }
       ],
       "editor/context": [
@@ -148,10 +132,6 @@
         {
           "command": "menu-kit.viewFileHistory",
           "when": "config.menu-kit.features.gitHistory"
-        },
-        {
-          "command": "menu-kit.addToGitignore",
-          "when": "config.menu-kit.features.gitignore"
         }
       ]
     }

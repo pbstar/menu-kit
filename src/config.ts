@@ -8,7 +8,6 @@ export const FEATURE = {
   mention: "features.mention",
   format: "features.format",
   gitHistory: "features.gitHistory",
-  gitignore: "features.gitignore",
 } as const;
 
 export type Feature = (typeof FEATURE)[keyof typeof FEATURE];

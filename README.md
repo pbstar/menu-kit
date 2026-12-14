@@ -31,14 +31,6 @@ MenuKit（菜单工具箱）是一个面向日常开发的轻量效率套件：�
 
 在资源管理器右键文件，或在编辑器中右键，选择「MenuKit：查看文件 Git 历史」，可查看该文件的提交记录（历史列表支持重命名追踪）。选中一次提交后，会打开父提交与该提交的左右对比视图，直接查看对该文件的改动。
 
-### 4. 加入 .gitignore
-
-在资源管理器右键文件或目录（支持多选），选择「MenuKit：加入 .gitignore」，会在所在 Git 仓库根目录的 `.gitignore` 末尾追加对应路径：
-
-- 文件追加相对路径，目录追加带尾斜杠的路径（如 `logs/`），忽略其下全部内容；
-- 已存在的相同条目不会重复写入；
-- 写入后提示结果，可直接跳转打开 `.gitignore`。
-
 ## 配置
 
 所有功能默认启用，可在 VS Code 设置中搜索 `menu-kit` 按功能单独开关，修改后即时生效：
@@ -48,7 +40,6 @@ MenuKit（菜单工具箱）是一个面向日常开发的轻量效率套件：�
 | `menu-kit.features.mention` | 复制引用 | 隐藏相关右键菜单与命令面板项 |
 | `menu-kit.features.format` | 格式化代码 | 注销 Prettier 格式化提供器，「格式化文档」改用其他格式化程序 |
 | `menu-kit.features.gitHistory` | 查看文件 Git 历史 | 隐藏相关右键菜单与命令面板项 |
-| `menu-kit.features.gitignore` | 加入 .gitignore | 隐藏相关右键菜单与命令面板项 |
 
 ## 开发
 
@@ -71,7 +62,6 @@ src/
 ├── mention.ts     # 引用文本生成
 ├── git.ts         # Git 命令封装
 ├── gitHistory.ts  # 文件 Git 历史
-├── gitignore.ts   # 加入 .gitignore
 ├── format.ts      # Prettier 格式化 Provider
 └── constants.ts   # 命令 ID
 ```
