@@ -2,7 +2,7 @@
   "name": "menu-kit",
   "displayName": "MenuKit - 开发效率套件",
   "description": "把复制引用、格式化代码和查看文件 Git 历史收进右键菜单的轻量开发效率套件",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "pbstar",
   "author": "pbstar",
   "license": "MIT",
