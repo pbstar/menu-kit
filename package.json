@@ -79,15 +79,15 @@
     "commands": [
       {
         "command": "menu-kit.copyResourceLink",
-        "title": "MenuKit：复制资源引用"
+        "title": "MK：复制资源引用"
       },
       {
         "command": "menu-kit.copySelectionLink",
-        "title": "MenuKit：复制选中内容引用"
+        "title": "MK：复制选中内容引用"
       },
       {
         "command": "menu-kit.viewFileHistory",
-        "title": "MenuKit：查看文件 Git 历史"
+        "title": "MK：查看文件 Git 历史"
       }
     ],
     "menus": {
